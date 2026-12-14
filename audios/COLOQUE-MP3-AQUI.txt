@@ -1,0 +1,3 @@
+Coloque arquivos .mp3/.ogg/.wav nesta pasta para empacotar músicas fixas.
+No itch.io (sem backend), a descoberta automática não roda: liste os arquivos
+em manifest.json (campo "tracks") ou importe pelo jogo (Central de Áudio).
