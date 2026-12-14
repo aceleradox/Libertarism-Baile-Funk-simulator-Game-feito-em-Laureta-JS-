@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-<rect width="32" height="32" fill="#c6865a"/>
-<rect width="32" height="32" fill="url(#p)"/>
-<defs><pattern id="p" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".5" fill="#d99a6c" opacity=".5"/><circle cx="6" cy="5" r=".4" fill="#a86d46" opacity=".4"/></pattern></defs>
-</svg>

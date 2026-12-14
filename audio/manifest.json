@@ -1,5 +1,0 @@
-{
-  "tracks": [],
-  "radios": [],
-  "nota": "Coloque arquivos .mp3 nesta pasta (audio/) ou em audios/. O servidor lista tudo em /api/audios. Para o build estático/itch.io, preencha tracks/radios aqui à mão ou importe pelo jogo."
-}
