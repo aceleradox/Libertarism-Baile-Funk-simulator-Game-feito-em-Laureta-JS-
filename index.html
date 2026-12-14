@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#12081f">
+<meta name="lbf-mode" content="ps1">
+<meta name="description" content="Libertarism Baile Funk Simulator — simulador fictício de baile funk e frevo com carros de som, resenhas e quatro cidades.">
+<title>Libertarism Baile Funk Simulator — PS1</title>
+<link rel="icon" href="src/designer/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/css/hud.css">
+  <meta name="lbf-retro" content="1">
+</head>
+<body>
+<canvas id="game-canvas" aria-label="Mundo 3D do jogo"></canvas>
+<div id="ui-root"></div>
+<noscript>Este jogo precisa de JavaScript ativado.</noscript>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./src/vendor/three.module.js"
+  }
+}
+</script>
+<script type="module" src="gamelogic/main.js"></script>
+</body>
+</html>

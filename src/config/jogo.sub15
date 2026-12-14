@@ -1,0 +1,202 @@
+{
+  "jogo": {
+    "inicio": {
+      "dinheiro": 350,
+      "dia": 1,
+      "hora": 20,
+      "energia": 88,
+      "sede": 72,
+      "fome": 70,
+      "higiene": 82,
+      "social": 55,
+      "reputacao": 0,
+      "estiloBase": 12,
+      "ntc": 3
+    },
+    "tempo": {
+      "segundosReaisPorHoraJogo": 24,
+      "horaAcordar": 8,
+      "autosaveSegundos": 60,
+      "maxDia": 999
+    },
+    "necessidades": {
+      "energiaPorHora": 4.2,
+      "sedePorHora": 5,
+      "fomePorHora": 4,
+      "higienePorHora": 2.4,
+      "socialPorHora": 3.6
+    },
+    "economia": {
+      "bicoMin": 70,
+      "bicoMax": 125,
+      "bicoMinutos": 90,
+      "bicoEnergia": 20,
+      "passagem": 30,
+      "pousada": 40,
+      "recompensaResenha": 0,
+      "ntc": {
+        "primeiraVisita": 5,
+        "dancar": 1,
+        "dancarCooldownSeg": 45,
+        "resenha": 8,
+        "amizade": 2,
+        "carroNovo": 3,
+        "limiteDiario": 40,
+        "porMinutoJogo": 0.22,
+        "porMinutoReal": 0.18,
+        "bonusStreakDia": 4,
+        "conversao": {
+          "ntcMinimo": 5,
+          "reaisPorNtc": 18,
+          "maxPorVez": 200
+        },
+        "marcoSegundos": 300
+      },
+      "trabalhos": {
+        "distributor": {
+          "id": "distribuidora",
+          "nome": "Turno na Distribuidora",
+          "local": "vila",
+          "descricao": "Organize caixas, confira o estoque e carregue o caminhão. Puxado, mas paga no fim do turno.",
+          "pagamento": [
+            95,
+            150
+          ],
+          "minutos": 180,
+          "energia": 26,
+          "sede": 18,
+          "reputacao": 1,
+          "xp": 1,
+          "icone": "distribuidora",
+          "risco": "Se chegar muito cansado, o turno rende menos."
+        },
+        "delivery": {
+          "id": "entrega",
+          "nome": "Entrega de Bebidas",
+          "local": "qualquer",
+          "descricao": "Aceite um pedido, busque na distribuidora e entregue no ponto marcado antes do tempo.",
+          "pagamento": [
+            70,
+            130
+          ],
+          "minutos": 75,
+          "energia": 18,
+          "sede": 12,
+          "reputacao": 2,
+          "bonusTempo": 35,
+          "icone": "entrega",
+          "entregasPorDia": 4
+        },
+        "influencer": {
+          "id": "influencer",
+          "nome": "Conteúdo de Influencer",
+          "local": "qualquer",
+          "descricao": "Grave um story no baile, na resenha ou com o carro de som. Seguidores viram fama e dinheiro.",
+          "pagamento": [
+            55,
+            220
+          ],
+          "minutos": 45,
+          "energia": 10,
+          "reputacao": 4,
+          "requisitoReputacao": 8,
+          "seguidoresBase": 4,
+          "icone": "influencer",
+          "cooldownSeg": 180
+        }
+      }
+    },
+    "estilo": {
+      "porReputacao": 0.06,
+      "porUpgradeSom": 3,
+      "porUpgradeNeon": 2
+    }
+  },
+  "jogador": {
+    "nomePadrao": "MC Novato",
+    "altura": [
+      1.66,
+      1.82
+    ],
+    "peles": [
+      "#f2c9a0",
+      "#d9a066",
+      "#b97545",
+      "#8d5524",
+      "#5c3317",
+      "#3b1f0f"
+    ],
+    "cabelos": [
+      "#150f0c",
+      "#2b1a12",
+      "#4a2c1a",
+      "#7a4a21",
+      "#c98a3d",
+      "#d9d9d9",
+      "#8b1e3f",
+      "#2456a6"
+    ],
+    "roupas": [
+      "#ff2d95",
+      "#7b2ff7",
+      "#00e5ff",
+      "#ffd166",
+      "#38b000",
+      "#ff5d5d",
+      "#f8f0e3",
+      "#242038"
+    ],
+    "estilos": [
+      "camiseta",
+      "regata",
+      "jaqueta"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "som",
+      "nome": "Som do Carro",
+      "descricao": "Mais caixas, mais grave, resenha melhor.",
+      "max": 4,
+      "precos": [
+        1200,
+        2800,
+        6000,
+        12000
+      ],
+      "stats": "som"
+    },
+    {
+      "id": "neon",
+      "nome": "Kit Neon",
+      "descricao": "Under glow, fitas de LED e letreiro no carro.",
+      "max": 4,
+      "precos": [
+        700,
+        1800,
+        4000,
+        8500
+      ],
+      "stats": "neon"
+    },
+    {
+      "id": "casa",
+      "nome": "Área de Resenha",
+      "descricao": "Aumenta a capacidade de convidados da casa.",
+      "max": 3,
+      "precos": [
+        1500,
+        4000,
+        9000
+      ],
+      "stats": "casa"
+    }
+  ],
+  "casa": {
+    "nome": "Casa da Vila",
+    "capacidadeBase": 4,
+    "capacidadePorUpgrade": 2,
+    "upgradeMax": 3,
+    "descricao": "Sua casa. Cama, geladeira, chuveiro e um quintal pronto para a resenha."
+  }
+}
