@@ -1,0 +1,12 @@
+{
+  "formato": "laureta-sub15",
+  "gerado": "build-ps1.js",
+  "graphics": {
+    "pixelRatio": 0.55,
+    "renderScale": 0.45,
+    "shadows": false,
+    "antialias": false,
+    "renderDistance": 2,
+    "fog": true
+  }
+}
