@@ -1,0 +1,74 @@
+{
+  "audio": {
+    "volumes": {
+      "master": 0.8,
+      "music": 0.55,
+      "sfx": 0.8,
+      "ui": 0.6,
+      "ambient": 0.4
+    },
+    "procedural": true,
+    "bpm": {
+      "funk": 130,
+      "frevo": 146,
+      "casa": 124,
+      "menu": 118
+    },
+    "pastaMp3": "audio",
+    "pastasAlternativas": [
+      "audios"
+    ],
+    "maxTracks": 300,
+    "formatos": [
+      "mp3",
+      "ogg",
+      "wav",
+      "m4a",
+      "aac",
+      "flac",
+      "opus",
+      "webm"
+    ],
+    "manifestos": [
+      "audio/manifest.json",
+      "audios/manifest.json"
+    ],
+    "radios": [
+      {
+        "id": "radio-vila",
+        "nome": "Rádio Vila Funk",
+        "genero": "funk",
+        "url": "",
+        "code": "",
+        "procedural": "funk",
+        "padrao": true
+      },
+      {
+        "id": "radio-frevo",
+        "nome": "Rádio Frevo Livre",
+        "genero": "frevo",
+        "url": "",
+        "code": "",
+        "procedural": "frevo",
+        "padrao": true
+      },
+      {
+        "id": "radio-casa",
+        "nome": "Rádio Resenha em Casa",
+        "genero": "casa",
+        "url": "",
+        "code": "",
+        "procedural": "casa",
+        "padrao": true
+      }
+    ],
+    "limites": {
+      "arquivoLocalMb": 90,
+      "importados": 200,
+      "cacheLocalMb": 4.5,
+      "tempoConexaoRadioSeg": 12,
+      "falhasAntesDeTrocar": 2
+    }
+  },
+  "observacao": "Músicas MP3 importadas tocam do carro de som, dos bailes/frevos e das resenhas em casa. Rádios online usam URL/token/código."
+}

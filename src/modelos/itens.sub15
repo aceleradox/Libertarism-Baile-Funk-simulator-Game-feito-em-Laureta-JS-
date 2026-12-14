@@ -1,0 +1,765 @@
+{
+  "itens": [
+    {
+      "id": "gin_classico",
+      "nome": "Gin Clássico",
+      "categoria": "bebida",
+      "subcategoria": "gin",
+      "mistura": "espirito",
+      "sabor": "clássico",
+      "preco": 10,
+      "glass": true,
+      "unidade": "dose",
+      "teor": 1,
+      "estilo": 0,
+      "descricao": "Gin clássico com zimbro. Sede +8, alegria +18.",
+      "efeitos": {
+        "sede": 8,
+        "social": 6,
+        "energia": -4,
+        "alegria": 18
+      }
+    },
+    {
+      "id": "gin_rosa",
+      "nome": "Gin Rosa",
+      "categoria": "bebida",
+      "subcategoria": "gin",
+      "mistura": "espirito",
+      "sabor": "rosa",
+      "preco": 14,
+      "glass": true,
+      "unidade": "dose",
+      "teor": 1.1,
+      "estilo": 1,
+      "descricao": "Gin rosa, delicado e aromático. Social +8.",
+      "efeitos": {
+        "sede": 8,
+        "social": 8,
+        "energia": -4,
+        "alegria": 20
+      }
+    },
+    {
+      "id": "gin_citrico",
+      "nome": "Gin Cítrico",
+      "categoria": "bebida",
+      "subcategoria": "gin",
+      "mistura": "espirito",
+      "sabor": "cítrico",
+      "preco": 14,
+      "glass": true,
+      "unidade": "dose",
+      "teor": 1.05,
+      "estilo": 1,
+      "descricao": "Gin cítrico, refrescante. Energia +2.",
+      "efeitos": {
+        "sede": 9,
+        "social": 6,
+        "energia": 2,
+        "alegria": 19
+      }
+    },
+    {
+      "id": "gin_frutado",
+      "nome": "Gin Frutado",
+      "categoria": "bebida",
+      "subcategoria": "gin",
+      "mistura": "espirito",
+      "sabor": "frutado",
+      "preco": 16,
+      "glass": true,
+      "unidade": "dose",
+      "teor": 1.1,
+      "estilo": 1,
+      "descricao": "Gin frutado, doce na medida. Sede +10.",
+      "efeitos": {
+        "sede": 10,
+        "social": 7,
+        "energia": -3,
+        "alegria": 22
+      }
+    },
+    {
+      "id": "gin_melancia",
+      "nome": "Gin Melancia",
+      "categoria": "bebida",
+      "subcategoria": "gin",
+      "mistura": "espirito",
+      "sabor": "melancia",
+      "preco": 18,
+      "glass": true,
+      "unidade": "dose",
+      "teor": 1,
+      "estilo": 2,
+      "descricao": "Gin de melancia, a cara do verão. Sede +12.",
+      "efeitos": {
+        "sede": 12,
+        "social": 7,
+        "energia": -2,
+        "alegria": 20
+      }
+    },
+    {
+      "id": "gin_premium",
+      "nome": "Gin Premium",
+      "categoria": "bebida",
+      "subcategoria": "gin",
+      "mistura": "espirito",
+      "sabor": "premium",
+      "preco": 28,
+      "glass": true,
+      "unidade": "dose",
+      "teor": 1.4,
+      "estilo": 3,
+      "descricao": "Gin premium, para brindar em grande estilo.",
+      "efeitos": {
+        "sede": 10,
+        "social": 10,
+        "energia": -5,
+        "alegria": 28
+      }
+    },
+    {
+      "id": "whisky",
+      "nome": "Whisky",
+      "categoria": "bebida",
+      "subcategoria": "whisky",
+      "mistura": "espirito",
+      "sabor": "defumado",
+      "preco": 35,
+      "glass": true,
+      "unidade": "dose",
+      "teor": 1.5,
+      "estilo": 1,
+      "descricao": "Dose premium, defumada. Sede +9, alegria +22.",
+      "efeitos": {
+        "sede": 9,
+        "social": 8,
+        "energia": -5,
+        "alegria": 22
+      }
+    },
+    {
+      "id": "vodka",
+      "nome": "Vodka",
+      "categoria": "bebida",
+      "subcategoria": "vodka",
+      "mistura": "espirito",
+      "sabor": "neutro",
+      "preco": 14,
+      "glass": true,
+      "unidade": "dose",
+      "teor": 1.3,
+      "estilo": 0,
+      "descricao": "Dose de vodka. Sede +8, alegria +16.",
+      "efeitos": {
+        "sede": 8,
+        "social": 5,
+        "energia": -4,
+        "alegria": 16
+      }
+    },
+    {
+      "id": "combo_vodka",
+      "nome": "Combo Vodka + Energético",
+      "categoria": "bebida",
+      "subcategoria": "combo",
+      "mistura": "pronto",
+      "preco": 25,
+      "glass": false,
+      "unidade": "combo",
+      "teor": 1.2,
+      "estilo": 1,
+      "descricao": "Vodka, energético e gelo. Serve a resenha toda.",
+      "efeitos": {
+        "sede": 20,
+        "social": 12,
+        "energia": 5,
+        "alegria": 28
+      }
+    },
+    {
+      "id": "cerveja",
+      "nome": "Cerveja",
+      "categoria": "bebida",
+      "subcategoria": "cerveja",
+      "mistura": "pronto",
+      "preco": 6,
+      "glass": true,
+      "unidade": "lata",
+      "teor": 0.5,
+      "estilo": 0,
+      "descricao": "Lata gelada. Sede +10.",
+      "efeitos": {
+        "sede": 10,
+        "social": 3,
+        "alegria": 8
+      }
+    },
+    {
+      "id": "agua",
+      "nome": "Água",
+      "categoria": "bebida",
+      "subcategoria": "agua",
+      "mistura": "pronto",
+      "preco": 5,
+      "glass": false,
+      "unidade": "garrafa",
+      "teor": 0,
+      "descricao": "Hidratação de verdade. Sede +30.",
+      "efeitos": {
+        "sede": 30,
+        "energia": 2,
+        "alegria": 1
+      }
+    },
+    {
+      "id": "energ_trad",
+      "nome": "Energético Tradicional",
+      "categoria": "bebida",
+      "subcategoria": "energetico",
+      "mistura": "mixer",
+      "sabor": "tradicional",
+      "preco": 8,
+      "glass": false,
+      "unidade": "lata",
+      "teor": 0,
+      "descricao": "Sede +12 e energia +9.",
+      "efeitos": {
+        "sede": 12,
+        "energia": 9,
+        "social": 2,
+        "alegria": 4
+      }
+    },
+    {
+      "id": "energ_uva",
+      "nome": "Energético de Uva",
+      "categoria": "bebida",
+      "subcategoria": "energetico",
+      "mistura": "mixer",
+      "sabor": "uva",
+      "preco": 9,
+      "glass": false,
+      "unidade": "lata",
+      "teor": 0,
+      "descricao": "Sabor uva, energia +8.",
+      "efeitos": {
+        "sede": 12,
+        "energia": 8,
+        "social": 2,
+        "alegria": 5
+      }
+    },
+    {
+      "id": "energ_melancia",
+      "nome": "Energético de Melancia",
+      "categoria": "bebida",
+      "subcategoria": "energetico",
+      "mistura": "mixer",
+      "sabor": "melancia",
+      "preco": 9,
+      "glass": false,
+      "unidade": "lata",
+      "teor": 0,
+      "descricao": "Sabor melancia, refrescante.",
+      "efeitos": {
+        "sede": 14,
+        "energia": 7,
+        "social": 2,
+        "alegria": 6
+      }
+    },
+    {
+      "id": "energ_acai",
+      "nome": "Energético de Açaí",
+      "categoria": "bebida",
+      "subcategoria": "energetico",
+      "mistura": "mixer",
+      "sabor": "açaí",
+      "preco": 10,
+      "glass": false,
+      "unidade": "lata",
+      "teor": 0,
+      "descricao": "Sabor açaí, energia +10.",
+      "efeitos": {
+        "sede": 12,
+        "energia": 10,
+        "fome": 3,
+        "alegria": 5
+      }
+    },
+    {
+      "id": "energ_manga",
+      "nome": "Energético de Manga",
+      "categoria": "bebida",
+      "subcategoria": "energetico",
+      "mistura": "mixer",
+      "sabor": "manga",
+      "preco": 10,
+      "glass": false,
+      "unidade": "lata",
+      "teor": 0,
+      "descricao": "Sabor manga, tropical.",
+      "efeitos": {
+        "sede": 13,
+        "energia": 8,
+        "social": 3,
+        "alegria": 7
+      }
+    },
+    {
+      "id": "energ_limao",
+      "nome": "Energético de Limão",
+      "categoria": "bebida",
+      "subcategoria": "energetico",
+      "mistura": "mixer",
+      "sabor": "limão",
+      "preco": 9,
+      "glass": false,
+      "unidade": "lata",
+      "teor": 0,
+      "descricao": "Sabor limão, cítrico e gelado.",
+      "efeitos": {
+        "sede": 14,
+        "energia": 8,
+        "alegria": 5
+      }
+    },
+    {
+      "id": "suco_laranja",
+      "nome": "Suco de Laranja",
+      "categoria": "bebida",
+      "subcategoria": "suco",
+      "mistura": "mixer",
+      "sabor": "laranja",
+      "preco": 7,
+      "glass": false,
+      "unidade": "garrafa",
+      "teor": 0,
+      "descricao": "Sede +18, fome +3.",
+      "efeitos": {
+        "sede": 18,
+        "fome": 3,
+        "energia": 2,
+        "alegria": 3
+      }
+    },
+    {
+      "id": "suco_maracuja",
+      "nome": "Suco de Maracujá",
+      "categoria": "bebida",
+      "subcategoria": "suco",
+      "mistura": "mixer",
+      "sabor": "maracujá",
+      "preco": 8,
+      "glass": false,
+      "unidade": "garrafa",
+      "teor": 0,
+      "descricao": "Sede +17, social +2.",
+      "efeitos": {
+        "sede": 17,
+        "social": 2,
+        "energia": 2,
+        "alegria": 4
+      }
+    },
+    {
+      "id": "suco_abacaxi",
+      "nome": "Suco de Abacaxi",
+      "categoria": "bebida",
+      "subcategoria": "suco",
+      "mistura": "mixer",
+      "sabor": "abacaxi",
+      "preco": 8,
+      "glass": false,
+      "unidade": "garrafa",
+      "teor": 0,
+      "descricao": "Sede +18, energia +3.",
+      "efeitos": {
+        "sede": 18,
+        "energia": 3,
+        "alegria": 4
+      }
+    },
+    {
+      "id": "suco_uva",
+      "nome": "Suco de Uva",
+      "categoria": "bebida",
+      "subcategoria": "suco",
+      "mistura": "mixer",
+      "sabor": "uva",
+      "preco": 8,
+      "glass": false,
+      "unidade": "garrafa",
+      "teor": 0,
+      "descricao": "Sede +16, fome +4.",
+      "efeitos": {
+        "sede": 16,
+        "fome": 4,
+        "alegria": 5
+      }
+    },
+    {
+      "id": "suco_acerola",
+      "nome": "Suco de Acerola",
+      "categoria": "bebida",
+      "subcategoria": "suco",
+      "mistura": "mixer",
+      "sabor": "acerola",
+      "preco": 9,
+      "glass": false,
+      "unidade": "garrafa",
+      "teor": 0,
+      "descricao": "Sede +17, energia +4.",
+      "efeitos": {
+        "sede": 17,
+        "energia": 4,
+        "alegria": 4
+      }
+    },
+    {
+      "id": "gelo_limao",
+      "nome": "Gelo de Limão",
+      "categoria": "bebida",
+      "subcategoria": "gelo",
+      "mistura": "gelo",
+      "sabor": "limão",
+      "cor": "#d9f99d",
+      "preco": 5,
+      "glass": false,
+      "unidade": "pacote",
+      "teor": 0,
+      "descricao": "Gelo sabor limão, dá um up cítrico no drink.",
+      "efeitos": {
+        "sede": 3,
+        "alegria": 2
+      }
+    },
+    {
+      "id": "gelo_morango",
+      "nome": "Gelo de Morango",
+      "categoria": "bebida",
+      "subcategoria": "gelo",
+      "mistura": "gelo",
+      "sabor": "morango",
+      "cor": "#fecdd3",
+      "preco": 5,
+      "glass": false,
+      "unidade": "pacote",
+      "teor": 0,
+      "descricao": "Gelo sabor morango, doce e colorido.",
+      "efeitos": {
+        "sede": 3,
+        "social": 2,
+        "alegria": 3
+      }
+    },
+    {
+      "id": "gelo_uva",
+      "nome": "Gelo de Uva",
+      "categoria": "bebida",
+      "subcategoria": "gelo",
+      "mistura": "gelo",
+      "sabor": "uva",
+      "cor": "#ddd6fe",
+      "preco": 5,
+      "glass": false,
+      "unidade": "pacote",
+      "teor": 0,
+      "descricao": "Gelo sabor uva, roxo de verdade.",
+      "efeitos": {
+        "sede": 3,
+        "alegria": 3
+      }
+    },
+    {
+      "id": "gelo_coco",
+      "nome": "Gelo de Coco",
+      "categoria": "bebida",
+      "subcategoria": "gelo",
+      "mistura": "gelo",
+      "sabor": "coco",
+      "cor": "#f8fafc",
+      "preco": 5,
+      "glass": false,
+      "unidade": "pacote",
+      "teor": 0,
+      "descricao": "Gelo sabor coco, cremoso na medida.",
+      "efeitos": {
+        "sede": 4,
+        "fome": 2,
+        "alegria": 3
+      }
+    },
+    {
+      "id": "gelo_azul",
+      "nome": "Gelo Colorido Azul",
+      "categoria": "bebida",
+      "subcategoria": "gelo",
+      "mistura": "gelo",
+      "sabor": "azul",
+      "cor": "#7dd3fc",
+      "preco": 6,
+      "glass": false,
+      "unidade": "pacote",
+      "teor": 0,
+      "descricao": "Gelo azul que deixa o copo digno de foto.",
+      "efeitos": {
+        "sede": 3,
+        "social": 3,
+        "alegria": 4
+      }
+    },
+    {
+      "id": "gin_tonica",
+      "nome": "Gin Tônica",
+      "categoria": "bebida",
+      "subcategoria": "coquetel",
+      "mistura": "pronto",
+      "sabor": "tônica",
+      "preco": 18,
+      "glass": true,
+      "unidade": "copo",
+      "teor": 1,
+      "estilo": 2,
+      "descricao": "Gin, tônica, limão e gelo. O clássico.",
+      "efeitos": {
+        "sede": 18,
+        "social": 10,
+        "energia": -2,
+        "alegria": 24
+      }
+    },
+    {
+      "id": "coquetel_solar",
+      "nome": "Coquetel Solar",
+      "categoria": "bebida",
+      "subcategoria": "coquetel",
+      "mistura": "pronto",
+      "sabor": "tropical",
+      "preco": 22,
+      "glass": true,
+      "unidade": "copo",
+      "teor": 1,
+      "estilo": 3,
+      "descricao": "Gin, suco de laranja e gelo de morango.",
+      "efeitos": {
+        "sede": 22,
+        "social": 12,
+        "energia": 2,
+        "alegria": 28
+      }
+    },
+    {
+      "id": "coquetel_neon",
+      "nome": "Coquetel Neon",
+      "categoria": "bebida",
+      "subcategoria": "coquetel",
+      "mistura": "pronto",
+      "sabor": "neon",
+      "preco": 26,
+      "glass": true,
+      "unidade": "copo",
+      "teor": 1.2,
+      "estilo": 5,
+      "descricao": "Vodka, energético de uva e gelo azul.",
+      "efeitos": {
+        "sede": 20,
+        "social": 14,
+        "energia": 4,
+        "alegria": 30
+      }
+    },
+    {
+      "id": "frevo_fizz",
+      "nome": "Frevo Fizz",
+      "categoria": "bebida",
+      "subcategoria": "coquetel",
+      "mistura": "pronto",
+      "sabor": "cítrico",
+      "preco": 20,
+      "glass": true,
+      "unidade": "copo",
+      "teor": 0.8,
+      "estilo": 3,
+      "descricao": "Gin cítrico, suco de maracujá e gelo de limão.",
+      "efeitos": {
+        "sede": 21,
+        "social": 13,
+        "energia": 1,
+        "alegria": 26
+      }
+    },
+    {
+      "id": "copos",
+      "nome": "Copos descartáveis",
+      "categoria": "item",
+      "subcategoria": "utilidade",
+      "preco": 6,
+      "unidade": "pacote",
+      "descricao": "Resenha organizada é outra coisa.",
+      "efeitos": {}
+    },
+    {
+      "id": "salgado",
+      "nome": "Salgado",
+      "categoria": "comida",
+      "subcategoria": "lanche",
+      "preco": 8,
+      "unidade": "unidade",
+      "descricao": "Fome +18.",
+      "efeitos": {
+        "fome": 18,
+        "alegria": 4
+      }
+    },
+    {
+      "id": "acai",
+      "nome": "Açaí",
+      "categoria": "comida",
+      "subcategoria": "refeicao",
+      "preco": 14,
+      "unidade": "pote",
+      "descricao": "Fome +26 e energia +6.",
+      "efeitos": {
+        "fome": 26,
+        "energia": 6,
+        "alegria": 6
+      }
+    },
+    {
+      "id": "churrasco",
+      "nome": "Churrasco",
+      "categoria": "comida",
+      "subcategoria": "refeicao",
+      "preco": 30,
+      "unidade": "porção",
+      "descricao": "Fome +45, social +8.",
+      "efeitos": {
+        "fome": 45,
+        "social": 8,
+        "alegria": 10
+      }
+    },
+    {
+      "id": "sombrinha",
+      "nome": "Sombrinha de Frevo",
+      "categoria": "item",
+      "subcategoria": "frevo",
+      "preco": 18,
+      "unidade": "unidade",
+      "estilo": 2,
+      "atende": [
+        "sombrinha"
+      ],
+      "descricao": "Obrigatória nos bailes de frevo. Estilo +2.",
+      "efeitos": {}
+    },
+    {
+      "id": "oculos_neon",
+      "nome": "Óculos Neon",
+      "categoria": "item",
+      "subcategoria": "visual",
+      "preco": 45,
+      "unidade": "unidade",
+      "estilo": 8,
+      "descricao": "Estilo +8. Visual obrigatório no Baile Neon.",
+      "efeitos": {}
+    },
+    {
+      "id": "camisa_estampada",
+      "nome": "Camisa Estampada",
+      "categoria": "item",
+      "subcategoria": "visual",
+      "preco": 60,
+      "unidade": "unidade",
+      "estilo": 10,
+      "descricao": "Estilo +10. A camisa que carrega o look.",
+      "efeitos": {}
+    },
+    {
+      "id": "perfume",
+      "nome": "Perfume",
+      "categoria": "item",
+      "subcategoria": "visual",
+      "preco": 35,
+      "unidade": "frasco",
+      "estilo": 5,
+      "descricao": "Estilo +5. Presença que se sente.",
+      "efeitos": {}
+    },
+    {
+      "id": "oculos_holografico",
+      "nome": "Óculos Holográfico",
+      "categoria": "premium",
+      "subcategoria": "visual",
+      "precoNtc": 8,
+      "unidade": "unidade",
+      "estilo": 12,
+      "descricao": "Exclusivo NTC. Estilo +12.",
+      "efeitos": {}
+    },
+    {
+      "id": "camisa_aurora",
+      "nome": "Camisa Aurora",
+      "categoria": "premium",
+      "subcategoria": "visual",
+      "precoNtc": 10,
+      "unidade": "unidade",
+      "estilo": 14,
+      "descricao": "Exclusiva NTC. Estilo +14.",
+      "efeitos": {}
+    },
+    {
+      "id": "sombrinha_lendaria",
+      "nome": "Sombrinha Lendária",
+      "categoria": "premium",
+      "subcategoria": "frevo",
+      "precoNtc": 6,
+      "unidade": "unidade",
+      "estilo": 6,
+      "atende": [
+        "sombrinha"
+      ],
+      "descricao": "Exclusiva NTC. Conta como sombrinha e dá Estilo +6.",
+      "efeitos": {}
+    },
+    {
+      "id": "corrente_ntc",
+      "nome": "Corrente Notoriety",
+      "categoria": "premium",
+      "subcategoria": "visual",
+      "precoNtc": 15,
+      "unidade": "unidade",
+      "estilo": 18,
+      "descricao": "Exclusiva NTC. Estilo +18.",
+      "efeitos": {}
+    },
+    {
+      "id": "tema_casa_neon",
+      "nome": "Tema Neon da Casa",
+      "categoria": "premium",
+      "subcategoria": "casa",
+      "precoNtc": 12,
+      "unidade": "tema",
+      "estilo": 4,
+      "temaCasa": true,
+      "descricao": "Exclusivo NTC. Deixa a resenha da casa mais bonita.",
+      "efeitos": {}
+    },
+    {
+      "id": "letreiro_personalizado",
+      "nome": "Letreiro Personalizado",
+      "categoria": "premium",
+      "subcategoria": "casa",
+      "precoNtc": 9,
+      "unidade": "item",
+      "estilo": 4,
+      "temaCasa": true,
+      "descricao": "Exclusivo NTC. Um letreiro seu na área da resenha.",
+      "efeitos": {}
+    }
+  ]
+}

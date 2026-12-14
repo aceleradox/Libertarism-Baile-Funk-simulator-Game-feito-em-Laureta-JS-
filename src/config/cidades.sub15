@@ -1,0 +1,282 @@
+{
+  "cidades": [
+    {
+      "id": "vila",
+      "nome": "Vila Aurora",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "tema": "vila",
+      "descricao": "Bairro de casas coloridas, praça e o baile que nunca dorme.",
+      "cores": {
+        "ceuDia": "#ffd3a5",
+        "ceuNoite": "#1b1235",
+        "chao": "grama",
+        "calcada": "calcada",
+        "predio": "#f4a261",
+        "predio2": "#2a9d8f",
+        "neon": "#ff2d95"
+      },
+      "venues": [
+        "laje",
+        "ladeira"
+      ],
+      "casa": true,
+      "loja": true,
+      "garagem": true,
+      "pousada": false,
+      "spawn": {
+        "x": -30,
+        "z": -8
+      },
+      "carSpot": {
+        "x": -30,
+        "z": -15
+      }
+    },
+    {
+      "id": "praia",
+      "nome": "Praia do Sol",
+      "offset": [
+        500,
+        0,
+        0
+      ],
+      "tema": "praia",
+      "descricao": "Orla, coqueiros e frevo até o sol nascer.",
+      "cores": {
+        "ceuDia": "#ffe29a",
+        "ceuNoite": "#102a43",
+        "chao": "areia",
+        "calcada": "calcada",
+        "predio": "#ffb703",
+        "predio2": "#219ebc",
+        "neon": "#00e5ff"
+      },
+      "venues": [
+        "tubarao",
+        "orla"
+      ],
+      "casa": false,
+      "loja": true,
+      "garagem": false,
+      "pousada": true,
+      "spawn": {
+        "x": 0,
+        "z": 14
+      },
+      "carSpot": {
+        "x": 0,
+        "z": 20
+      }
+    },
+    {
+      "id": "neon",
+      "nome": "Centro Neon",
+      "offset": [
+        1000,
+        0,
+        0
+      ],
+      "tema": "neon",
+      "descricao": "Prédios, letreiros e a pista mais exigente do circuito.",
+      "cores": {
+        "ceuDia": "#b8c0ff",
+        "ceuNoite": "#0b0618",
+        "chao": "concreto",
+        "calcada": "calcada",
+        "predio": "#3a0ca3",
+        "predio2": "#7209b7",
+        "neon": "#00e5ff"
+      },
+      "venues": [
+        "neon"
+      ],
+      "casa": false,
+      "loja": true,
+      "garagem": false,
+      "pousada": true,
+      "spawn": {
+        "x": 0,
+        "z": 14
+      },
+      "carSpot": {
+        "x": 0,
+        "z": 20
+      }
+    },
+    {
+      "id": "serra",
+      "nome": "Serra Verde",
+      "offset": [
+        1500,
+        0,
+        0
+      ],
+      "tema": "serra",
+      "descricao": "Ar puro, ladeiras e o frevo que desce a serra.",
+      "cores": {
+        "ceuDia": "#c7f9cc",
+        "ceuNoite": "#101d16",
+        "chao": "grama",
+        "calcada": "madeira",
+        "predio": "#6a994e",
+        "predio2": "#a7c957",
+        "neon": "#ffd166"
+      },
+      "venues": [
+        "serra"
+      ],
+      "casa": false,
+      "loja": true,
+      "garagem": false,
+      "pousada": true,
+      "spawn": {
+        "x": 0,
+        "z": 14
+      },
+      "carSpot": {
+        "x": 0,
+        "z": 20
+      }
+    }
+  ],
+  "venues": [
+    {
+      "id": "laje",
+      "nome": "Baile da Laje",
+      "tipo": "funk",
+      "cidade": "vila",
+      "subtitulo": "O clássico da Vila",
+      "cor": "#ff2d95",
+      "cor2": "#7b2ff7",
+      "entrada": 0,
+      "estiloMin": 12,
+      "abre": 22,
+      "fecha": 5,
+      "proibidoVidro": true,
+      "requer": [],
+      "npcs": 10,
+      "reputacao": 4,
+      "social": 12,
+      "bpm": 130,
+      "bonus": "Entrada gratuita, pista lotada e muito funk.",
+      "descricao": "Caixas de som na calçada, neon na fachada e a galera dançando até o sol raiar."
+    },
+    {
+      "id": "ladeira",
+      "nome": "Frevo da Ladeira",
+      "tipo": "frevo",
+      "cidade": "vila",
+      "subtitulo": "Sombrinha na mão",
+      "cor": "#ffd166",
+      "cor2": "#ff5d5d",
+      "entrada": 10,
+      "estiloMin": 15,
+      "abre": 20,
+      "fecha": 2,
+      "proibidoVidro": false,
+      "requer": [
+        "sombrinha"
+      ],
+      "npcs": 9,
+      "reputacao": 6,
+      "social": 14,
+      "bpm": 146,
+      "bonus": "Frevo, metais e passos que rendem reputação.",
+      "descricao": "Uma ladeira inteira dançando frevo ao som da banda ao vivo."
+    },
+    {
+      "id": "tubarao",
+      "nome": "Baile do Tubarão",
+      "tipo": "funk",
+      "cidade": "praia",
+      "subtitulo": "Grave na orla",
+      "cor": "#00e5ff",
+      "cor2": "#219ebc",
+      "entrada": 25,
+      "estiloMin": 30,
+      "abre": 23,
+      "fecha": 5,
+      "proibidoVidro": true,
+      "requer": [],
+      "npcs": 12,
+      "reputacao": 8,
+      "social": 16,
+      "bpm": 128,
+      "bonus": "Público exigente, som pesado e vista para o mar.",
+      "descricao": "O baile da orla, com paredão de som virado para o mar."
+    },
+    {
+      "id": "orla",
+      "nome": "Frevo da Orla",
+      "tipo": "frevo",
+      "cidade": "praia",
+      "subtitulo": "Sol, mar e sombrinha",
+      "cor": "#ffb703",
+      "cor2": "#fb8500",
+      "entrada": 15,
+      "estiloMin": 20,
+      "abre": 19,
+      "fecha": 1,
+      "proibidoVidro": false,
+      "requer": [
+        "sombrinha"
+      ],
+      "npcs": 10,
+      "reputacao": 7,
+      "social": 15,
+      "bpm": 148,
+      "bonus": "Frevo na areia, brisa e estilo leve.",
+      "descricao": "Uma roda de frevo na areia, com sombrinhas coloridas contra o pôr do sol."
+    },
+    {
+      "id": "neon",
+      "nome": "Baile Neon",
+      "tipo": "funk",
+      "cidade": "neon",
+      "subtitulo": "A pista mais exigente",
+      "cor": "#00e5ff",
+      "cor2": "#ff2d95",
+      "entrada": 60,
+      "estiloMin": 50,
+      "abre": 23,
+      "fecha": 6,
+      "proibidoVidro": true,
+      "requer": [
+        "oculos_neon"
+      ],
+      "npcs": 14,
+      "reputacao": 12,
+      "social": 18,
+      "bpm": 132,
+      "bonus": "A elite do estilo. Entrar já é conquista.",
+      "descricao": "Luzes sincronizadas, LED por todo lado e um público que entende de visual."
+    },
+    {
+      "id": "serra",
+      "nome": "Frevo da Serra",
+      "tipo": "frevo",
+      "cidade": "serra",
+      "subtitulo": "Tradição que desce a ladeira",
+      "cor": "#ffd166",
+      "cor2": "#6a994e",
+      "entrada": 20,
+      "estiloMin": 25,
+      "abre": 20,
+      "fecha": 3,
+      "proibidoVidro": false,
+      "requer": [
+        "sombrinha"
+      ],
+      "npcs": 11,
+      "reputacao": 9,
+      "social": 15,
+      "bpm": 144,
+      "bonus": "Respeito pela tradição e muita energia.",
+      "descricao": "Banda de frevo, comida de rua e a serra inteira dançando."
+    }
+  ]
+}
