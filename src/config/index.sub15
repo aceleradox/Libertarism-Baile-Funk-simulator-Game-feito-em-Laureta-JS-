@@ -1,0 +1,17 @@
+{
+  "formato": "laureta-sub15",
+  "versao": 2,
+  "geradoEm": "2026-12-13T13:07:04.742Z",
+  "jogo": "Libertarism Baile Funk Simulator",
+  "ordem": [
+    "src/config/jogo.sub15",
+    "src/config/audio.sub15",
+    "src/config/cidades.sub15",
+    "src/modelos/personagens.sub15",
+    "src/modelos/carros.sub15",
+    "src/modelos/itens.sub15",
+    "src/designer/paletas.sub15",
+    "src/designer/interface.sub15"
+  ],
+  "descricao": "Arquivos de designer/config/modelos. O runtime mescla estes valores por cima de gamelogic/data.js."
+}

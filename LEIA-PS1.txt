@@ -1,0 +1,12 @@
+LIBERTARISM BAILE FUNK SIMULATOR — build PS1 (retro)
+====================================================
+
+Como rodar:
+  - Clique em ABRIR-PS1.bat  (precisa de Node.js instalado), ou
+  - npm run ps1  (na raiz do projeto), ou
+  - sirva esta pasta em qualquer host estático (index.html na raiz).
+
+Visual PS1: baixa resolução, sem sombras, canvas pixelado, scanlines.
+Engine: Laureta JS (laureta.js) + Three.js. 100% compatível.
+
+Todo o conteúdo é ficcional. NTC é moeda fictícia de jogo.
