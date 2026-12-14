@@ -15,7 +15,7 @@ documentação e **todos os Pull Requests**.
 ### 1.1 Referências a pessoas presas / casos reais
 - É **proibido** criar bailes, mapas, objetos, NPCs, letreiros, legendas ou textos
   com o nome **"The choice"** ou que façam referência ao **Enaldinho** ou a
-  **quaisquer pessoas envolvidas em polemicas presas, condenadas, investigadas ou envolvidas em crimes
+  **quaisquer pessoas envolvidas em polemicas, presas, condenadas, investigadas ou envolvidas em crimes
   reais**.
 - Também é proibido homenagear, imitar ou citar figuras do crime, mesmo de forma
   indireta, irônica ou "de zoeira".
