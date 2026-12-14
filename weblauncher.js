@@ -237,9 +237,11 @@ let activePort = PORT;
 let bumps = 0;
 
 server.on('listening', () => {
-  const url = `http://127.0.0.1:${activePort}/`;
+  const start = process.env.LBF_START || '/';
+  const path0 = start.startsWith('/') ? start : '/' + start;
+  const url = `http://127.0.0.1:${activePort}${path0}`;
   console.log('');
-  console.log('  Libertarism Baile Funk Simulator — webwinapp (PS1)');
+  console.log('  Libertarism Baile Funk Simulator — webwinapp');
   console.log(`  Servindo: ${DIR}`);
   console.log(`  URL:      ${url}`);
   console.log('  Feche esta janela para encerrar.');

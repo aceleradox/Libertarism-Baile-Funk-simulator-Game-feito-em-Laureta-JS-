@@ -222,6 +222,61 @@ gamelogic/engine/
 
 ---
 
+## Editor de mapas — Laureta Dev Engine (sem programar)
+
+Além do jogo, o projeto inclui um **editor visual** (`editor/`) para criar, editar e
+excluir conteúdo **sem escrever código**: cidades, mapas (bailes/venues), carros,
+itens, personagens, trabalhos, upgrades, presets gráficos, rádios e **objetos
+colocados no mundo** (torres de som, postes, letreiros neon, carros, NPCs, blocos de
+parede e mais).
+
+O editor roda no navegador, com **preview 3D em tempo real** usando a mesma engine do
+jogo (`gamelogic/world.js` + `gamelogic/engine/props.js`). Ou seja: o que você vê no
+editor é o que o jogo renderiza.
+
+### Abrir o editor
+
+```powershell
+npm run editor        # abre em janela de app na porta 8950 -> /editor/
+# ou manualmente:
+node tools/weblauncher.js . 8950   # e acesse http://127.0.0.1:8950/editor/
+```
+
+### Fluxo de trabalho
+
+1. Edite/adicione/exclua o que quiser no editor (o preview se atualiza sozinho).
+2. Clique em **📤 Exportar .sub15** → baixa `meu-jogo.sub15`.
+3. Salve o arquivo na **raiz do projeto** e rode:
+
+   ```powershell
+   npm run dev
+   ```
+
+   Isso copia o `meu-jogo.sub15` para `src/config/`, registra-o **por último** em
+   `src/config/index.sub15` (para sobrescrever o resto) e gera o build.
+4. Abra `dist/ps1/ABRIR-PS1.bat` (ou `webwinapp.exe`) — **as suas criações
+   renderizam no webwinapp**.
+
+> Para testar rápido, rode `npm start` depois do passo 3: o jogo já carrega o
+> `src/config/meu-jogo.sub15`.
+
+Os objetos também podem receber **funções prontas do jogo** (abrir loja, dançar,
+dormir, turno de trabalho, etc.) pelo campo *Função no jogo* do inspetor — sem
+programar.
+
+### Kit de desenvolvimento pronto (`dist/dev-editor`)
+
+Para gerar um pacote autônomo (editor + engine + jogo) pronto para outro dev:
+
+```powershell
+npm run build:editor   # gera dist/dev-editor/
+```
+
+O kit contém `ABRIR-EDITOR.bat` (abre o editor) e `ABRIR-JOGO.bat` (abre o jogo), o
+`weblauncher.js` portátil e o guia `LEIA-DEV.txt`. Basta ter o Node.js instalado.
+
+---
+
 ## Build estático para itch.io (sem backend)
 
 ```powershell
@@ -355,15 +410,24 @@ gamelogic/
   IA-agent-inspector.js    inspetor estilo MCP + telemetria
   ia-tokenpreserve.js      utilitário de economia de limites
   engine/                  engine estilo Unity (mesh, prefab, collider...)
+  engine/props.js          catálogo de objetos colocáveis + buildProp (jogo e editor)
+editor/                    Laureta Dev Engine: editor visual (HTML+CSS+JS)
+  index.html               shell do editor (preview 3D + painéis)
+  editor.js                preview, formulários, colocar/mover objetos, export .sub15
+  editor.css               tema do editor
 src/                       .sub15, texturas, animações, CSS, logos, vendor
 audio/ e audios/           pastas de MP3 + manifestos
 servers/                   saves do modo servidor
 tools/                     build, QA, checkers, servidor estático
   weblauncher.js           servidor estático + janela de app (webwinapp)
+  build-editor.js          gera o kit de dev em dist/dev-editor
+  build-dev.js             instala o .sub15 exportado e regenera o build
+  open-editor.js           abre o editor em janela de app
   build-ps1.js             build retro (PS1) em dist/ps1
   build-exe.js             SVG -> .ico + compila webwinapp.exe
 dist/itch/                 build estático gerado (itch.io)
 dist/ps1/                  build retrô PS1 + ABRIR-PS1.bat/.exe
+dist/dev-editor/           kit de dev (editor + jogo) gerado por build:editor
 webwinapp.bat              launcher portátil (sem .exe)
 webwinapp.exe/.ico         launcher compilado + ícone (após build:exe)
 ```

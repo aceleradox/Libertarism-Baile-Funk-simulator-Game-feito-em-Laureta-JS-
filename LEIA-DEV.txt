@@ -1,0 +1,38 @@
+LAURETA DEV ENGINE — kit de desenvolvimento (dist/dev-editor)
+=============================================================
+
+O que é:
+  O editor de mapas e conteúdo do jogo, + a engine + o jogo,
+  tudo num pacote só. Sem programar: crie/edite/delete cidades,
+  mapas (bailes), carros, itens, personagens, trabalhos e OBJETOS
+  colocados no mundo.
+
+Como abrir:
+  - Duplo clique em ABRIR-EDITOR.bat  (precisa de Node.js), ou
+  - Duplo clique em ABRIR-JOGO.bat    (abre o jogo), ou
+  - node weblauncher.js . 8950  e acesse http://127.0.0.1:8950/editor/
+
+Fluxo para RENDERIZAR o que você criou (pode ser tudo por .bat):
+  1) Abra o editor (ABRIR-EDITOR.bat).
+  2) Clique em "Exportar .sub15" -> baixa meu-jogo.sub15.
+  3) Salve "meu-jogo.sub15" NESTA pasta (a mesma do RENDERIZAR.bat).
+  4) Duplo clique em RENDERIZAR.bat.
+     - Instala o .sub15 no jogo (src/config/), registra no index.sub15
+       e abre o JOGO já com as suas criações.
+  5) Quer o build webwinapp (dist/ps1)? Duplo clique em
+     GERAR-WEBWINAPP.bat e depois abra dist/ps1/ABRIR-PS1.bat.
+
+Arquivos-chave:
+  meu-jogo.sub15  -> o seu projeto (o que o RENDERIZAR.bat instala).
+  projeto.json    -> export alternativo do editor (também aceito).
+  laureta.sub15   -> config da engine Laureta JS (visual/PS1).
+  src/config/*.sub15 + src/config/index.sub15 -> conteúdo do jogo.
+  package.json    -> scripts: npm run editor / render / ps1 / jogo.
+
+Launchers (.bat):
+  ABRIR-EDITOR.bat      abre o editor de mapas
+  ABRIR-JOGO.bat        abre o jogo (modo servidor)
+  RENDERIZAR.bat        instala o .sub15 e abre o jogo
+  GERAR-WEBWINAPP.bat   gera o build webwinapp (dist/ps1)
+
+Conteúdo fictício. NTC é moeda fictícia.

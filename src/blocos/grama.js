@@ -1,0 +1,1 @@
+export const gramaConfig = { solid: true, type: 'block' };

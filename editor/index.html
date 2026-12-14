@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0618">
+<base href="/">
+<title>Laureta Dev Engine — Editor de Mapas</title>
+<link rel="icon" href="/src/designer/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/editor/editor.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🛠️</span>
+    <div>
+      <strong>Laureta Dev Engine</strong>
+      <small>editor de mapas &amp; conteúdo (sem programar)</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="status" class="status">Pronto</span>
+    <button class="btn" id="btn-new" title="Começa um projeto novo (vazio em cima do jogo base)">📄 Novo</button>
+    <button class="btn" id="btn-import" title="Importa um .sub15 ou projeto.json">📥 Importar</button>
+    <button class="btn" id="btn-export" title="Baixa o .sub15 que o jogo/webwinapp carrega">📤 Exportar .sub15</button>
+    <button class="btn primary" id="btn-build" title="Instruções para renderizar no webwinapp">▶ Gerar build dev</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel left">
+    <nav class="cats" id="cats"></nav>
+    <div class="list-head">
+      <h2 id="list-title">Cidades</h2>
+      <button class="btn tiny" id="btn-add">+ Novo</button>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+
+  <section class="viewport">
+    <canvas id="view"></canvas>
+    <div class="vp-tools">
+      <button class="btn tiny" id="place-toggle" title="Clique no chão para adicionar o objeto selecionado">➕ Colocar: OFF</button>
+      <button class="btn tiny" id="grid-toggle">⌗ Grid: ON</button>
+      <button class="btn tiny" id="btn-rebuild" title="Reconstrói o preview 3D">♻ Reconstruir</button>
+      <span class="vp-hint">arraste = orbitar • roda = zoom • botão direito = mover • clique = selecionar</span>
+    </div>
+    <div class="vp-info" id="vp-info">Nenhum objeto selecionado</div>
+  </section>
+
+  <aside class="panel right">
+    <div class="list-head">
+      <h2 id="insp-title">Propriedades</h2>
+      <button class="btn tiny danger" id="btn-del">🗑 Excluir</button>
+    </div>
+    <div class="inspector" id="inspector">
+      <p class="muted">Selecione um item à esquerda.</p>
+    </div>
+  </aside>
+</main>
+
+<input type="file" id="file-input" accept=".json,.sub15,application/json" hidden>
+
+<script type="importmap">
+{ "imports": { "three": "/src/vendor/three.module.js" } }
+</script>
+<script type="module" src="/editor/editor.js"></script>
+</body>
+</html>

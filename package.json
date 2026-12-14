@@ -1,43 +1,15 @@
 {
-  "name": "libertarism-baile-funk-simulator",
+  "name": "laureta-dev-engine",
   "version": "1.0.0",
-  "description": "Simulador 3D fictício de baile funk e frevo com carros de som, resenhas, quatro cidades e seis pistas. Engine Laureta JS + Three.js.",
-  "main": "server.js",
+  "private": true,
+  "description": "Kit de dev (dist/dev-editor): editor de mapas Laureta Dev Engine + engine + jogo. Crie/edite conteudo sem programar e renderize com npm run render.",
   "scripts": {
-    "start": "node server.js",
-    "static": "node tools/static-server.js 3101 dist/itch",
-    "build:itch": "node tools/build-itch.js",
-    "build:ps1": "node tools/build-ps1.js",
-    "build:exe": "node tools/build-exe.js",
-    "ps1": "node tools/weblauncher.js dist/ps1 8931",
-    "check": "node --experimental-vm-modules tools/check-syntax.js && node tools/check-imports.js",
-    "qa": "node tools/smoke-browser.js http://127.0.0.1:3099/",
-    "bughunt": "node game-ia-bughunt.js",
-    "bughunt:static": "node game-ia-bughunt.js --static",
-    "zip:itch": "node tools/zip-itch.js"
-  },
-  "keywords": [
-    "threejs",
-    "jogo",
-    "baile-funk",
-    "frevo",
-    "simulador",
-    "svg"
-  ],
-  "license": "MIT",
-  "author": "Libertarism Baile Funk Simulator contributors",
-  "engines": {
-    "node": ">=18"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/SEU-USUARIO/libertarism-baile-funk-simulator.git"
-  },
-  "homepage": "https://github.com/SEU-USUARIO/libertarism-baile-funk-simulator#readme",
-  "bugs": {
-    "url": "https://github.com/SEU-USUARIO/libertarism-baile-funk-simulator/issues"
-  },
-  "dependencies": {
-    "express": "^4.18.2"
+    "editor": "node tools/open-editor.js 8950",
+    "jogo": "node weblauncher.js . 8951",
+    "start": "node weblauncher.js . 8951",
+    "render": "node tools/build-dev.js",
+    "dev": "node tools/build-dev.js",
+    "ps1": "node tools/build-ps1.js",
+    "static": "node tools/static-server.js 3101 dist/itch"
   }
 }
