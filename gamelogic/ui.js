@@ -1821,8 +1821,10 @@ export class UI {
         <div class="track-list">${proc.map(renderTrack).join('')}</div>
         <div class="section-title"><h3>Músicas importadas</h3><span class="muted">salvas no navegador</span></div>
         <div class="track-list">${imported.length ? imported.map(renderTrack).join('') : `<div class="empty-inline">Nenhum MP3 importado ainda. Vá em <b>Importar</b> e escolha vários arquivos ou uma pasta.</div>`}</div>
-        <div class="section-title"><h3>Servidor / pasta audio</h3><span class="muted">quando rodando com servidor</span></div>
-        <div class="track-list">${servers.length ? servers.map(renderTrack).join('') : `<div class="empty-inline">Nenhuma faixa do servidor. Use “Procurar no servidor” na aba Rádios.</div>`}</div>
+        <div class="section-title"><h3>Servidor / pasta audio</h3>
+          <button class="btn tiny" data-action="discoverAudio">🔍 Escanear áudios</button>
+        </div>
+        <div class="track-list">${servers.length ? servers.map(renderTrack).join('') : `<div class="empty-inline">Nenhuma faixa encontrada. Coloque seus MP3 em <code>audio/</code> ou <code>audios/</code> (raiz do jogo), rode com servidor/webwinapp e clique em <b>Escanear áudios</b> — ou use <b>Importar</b>.</div>`}</div>
       `;
     } else if (this.audioTab === 'import') {
       body = `
@@ -1847,7 +1849,10 @@ export class UI {
           <small>Arquivos pequenos ficam no localStorage; os maiores vão para o IndexedDB. Tudo persiste ao fechar o jogo.</small>
         </div>
         <div class="audio-note">
-          <b>Dica:</b> a pasta <code>audio/</code> do projeto é compatível com <code>audios/</code>. Com o servidor ligado, o jogo procura os arquivos automaticamente. No itch.io (sem backend), use a importação ou uma rádio online.
+          <b>Dica:</b> a pasta <code>audio/</code> do projeto é compatível com <code>audios/</code>. Com o servidor ligado (ou o webwinapp/PS1), clique em <b>Escanear áudios</b> que o jogo procura os arquivos sozinho. No itch.io (sem backend), use a importação ou uma rádio online.
+        </div>
+        <div class="import-actions">
+          <button class="btn primary" data-action="discoverAudio">🔍 Escanear áudios do servidor</button>
         </div>
         <div class="section-title"><h3>Últimas importações</h3></div>
         <div class="track-list">${(lib.imported || []).slice(0, 10).map((t) => `<div class="track"><span class="track-play">🎵</span><div class="track-main"><strong>${esc(t.nome)}</strong><small>${esc(t.tamanhoTexto || '')} • ${esc(t.storage || '')}</small></div></div>`).join('') || `<div class="empty-inline">Nada importado ainda.</div>`}</div>
@@ -1870,7 +1875,7 @@ export class UI {
           </div>
           <div class="radio-add-actions">
             <button class="btn primary" data-action="addRadio">Adicionar rádio</button>
-            <button class="btn" data-action="discoverAudio">Procurar no servidor</button>
+            <button class="btn" data-action="discoverAudio">🔍 Escanear áudios</button>
           </div>
           <small class="muted">Aceita URL direta, JSON, código <code>lbf1.</code> e links com token. Rádios de funk, frevo e casa.</small>
         </div>
@@ -1958,17 +1963,17 @@ export class UI {
   }
 
   async _discoverAudio() {
-    if (this.game?.staticMode) {
-      this.toast('Versão estática: use "Importar MP3" ou "Importar pasta" na Central de Áudio.', 'info');
-      return;
-    }
-    this.toast('Procurando áudios no servidor...', 'info');
+    this.toast('Escaneando audio/ e audios/...', 'info');
     try {
       const result = await this.audio.discoverServerFiles();
+      this.audioTab = 'library';
       this.renderAudio();
-      this.toast(`Descoberta concluída: ${result.files} faixa(s), ${result.radios} rádio(s).`, 'success');
+      const n = result?.files || 0;
+      const r = result?.radios || 0;
+      if (n > 0) this.toast(`Encontrado: ${n} faixa(s)${r ? ` e ${r} rádio(s)` : ''}.`, 'success');
+      else this.toast('Nenhum áudio em audio/ ou audios/. Coloque seus MP3 nessas pastas (rodando com servidor/webwinapp) ou use "Importar MP3".', 'warn');
     } catch (e) {
-      this.toast(e.message || 'Sem servidor disponível. Use a importação local.', 'warn');
+      this.toast(e.message || 'Sem servidor disponível. Use "Importar MP3" ou "Importar pasta".', 'warn');
     }
   }
 

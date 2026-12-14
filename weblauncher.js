@@ -23,7 +23,17 @@ const ROOT = path.resolve(__dirname, '..');
 // comando (caso clássico: barra final dentro de aspas no Windows junta a porta
 // ao caminho, ex.: "dist\ps1" 8931), tenta recuperar o caminho real.
 const DIR_ARG = process.argv[2] || 'dist/ps1';
-function resolveDir(p) { return path.resolve(ROOT, p); }
+function resolveDir(p) {
+  // Aceita caminho absoluto, relativo ao diretorio atual (o .bat faz "cd /d %~dp0"),
+  // ou relativo a pasta do script / pasta mae (uso via "node tools/weblauncher.js").
+  const candidates = [
+    path.resolve(process.cwd(), p),
+    path.resolve(__dirname, p),
+    path.resolve(__dirname, '..', p)
+  ];
+  for (const c of candidates) { if (fs.existsSync(c)) return c; }
+  return path.resolve(process.cwd(), p);
+}
 let DIR = resolveDir(DIR_ARG);
 if (!fs.existsSync(DIR)) {
   const cleaned = DIR_ARG.replace(/["']/g, ' ').replace(/\s+\d{2,5}\s*$/, '').trim();
@@ -60,6 +70,62 @@ const MIME = {
   '.md': 'text/markdown; charset=utf-8'
 };
 
+/* ---- varredura de áudios (igual ao server.js) ---- */
+const AUDIO_EXT = new Set(['.mp3', '.ogg', '.oga', '.wav', '.m4a', '.aac', '.flac', '.opus', '.webm']);
+
+function styleFromName(name) {
+  const s = String(name || '').toLowerCase();
+  if (/frevo|sombrinha|olinda|recife|passo/.test(s)) return 'frevo';
+  if (/casa|house|resenha|chill|lofi|after/.test(s)) return 'casa';
+  if (/menu|abertura|intro/.test(s)) return 'menu';
+  return 'funk';
+}
+
+function walkAudio(dir, base = '') {
+  const out = [];
+  let entries = [];
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return out; }
+  for (const entry of entries) {
+    if (entry.name.startsWith('.')) continue;
+    const full = path.join(dir, entry.name);
+    const rel = base ? `${base}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      out.push(...walkAudio(full, rel));
+    } else if (AUDIO_EXT.has(path.extname(entry.name).toLowerCase())) {
+      let size = 0;
+      try { size = fs.statSync(full).size; } catch (e) {}
+      out.push({
+        nome: entry.name.replace(/\.[^.]+$/, ''),
+        file: entry.name,
+        path: rel,
+        url: '/' + rel.split('/').map(encodeURIComponent).join('/'),
+        size,
+        style: styleFromName(entry.name)
+      });
+    }
+  }
+  return out;
+}
+
+function collectAudios() {
+  const dirs = ['audio', 'audios'];
+  const files = [];
+  for (const d of dirs) {
+    const full = path.join(DIR, d);
+    if (fs.existsSync(full)) files.push(...walkAudio(full, d));
+  }
+  let radios = [];
+  for (const manifest of ['audio/manifest.json', 'audios/manifest.json']) {
+    const p = path.join(DIR, manifest);
+    if (!fs.existsSync(p)) continue;
+    try {
+      const json = JSON.parse(fs.readFileSync(p, 'utf8'));
+      if (Array.isArray(json.radios)) radios = radios.concat(json.radios);
+    } catch (e) { /* manifesto inválido é ignorado */ }
+  }
+  return { files, radios };
+}
+
 function safeJoin(base, target) {
   const p = path.normalize(path.join(base, target));
   return p.startsWith(base) ? p : null;
@@ -77,6 +143,10 @@ const server = http.createServer((req, res) => {
   }
   if (url === '/api/servers') {
     return send(res, 200, JSON.stringify({ ok: true, static: true, servers: [] }), 'application/json; charset=utf-8');
+  }
+  if (url === '/api/audios') {
+    const { files, radios } = collectAudios();
+    return send(res, 200, JSON.stringify({ ok: true, files, radios, scanned: ['audio', 'audios'], at: Date.now() }), 'application/json; charset=utf-8');
   }
   let rel = url === '/' ? 'index.html' : url.replace(/^\/+/, '');
   let file = safeJoin(DIR, rel);

@@ -1,4 +1,10 @@
-# LIBERTARISM — Baile Funk Simulator
+# 🎶 Libertarism — Baile Funk Simulator
+
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+[![Node.js ≥ 18](https://img.shields.io/badge/node-%E2%89%A5%2018-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![Three.js](https://img.shields.io/badge/three.js-WebGL-000000?logo=three.js&logoColor=white)](https://threejs.org)
+[![Build estático](https://img.shields.io/badge/itch.io-static%20build-fa5c5c)](https://itch.io)
+[![Testes](https://img.shields.io/badge/ca%C3%A7a--bugs-0%20bugs-brightgreen)](#testes-e-verificação)
 
 Simulador 3D em primeira pessoa de **baile funk e frevo**, feito em JavaScript com
 Three.js sobre a engine **Laureta JS**. Você começa na Vila Aurora com o carro de som
@@ -7,6 +13,11 @@ com o pessoal, dança, trabalha e viaja entre quatro cidades e seis pistas.
 
 Tudo é **ficção**: não há facções reais, conteúdo criminoso nem apologia. O jogo é
 respeitoso e feito para curtir a cultura do baile e do frevo.
+
+> 🚀 **Início rápido:** [`npm start`](#como-jogar-no-windows-jeito-mais-fácil) ·
+> [build itch.io](#build-estático-para-itchio-sem-backend) ·
+> [modo PS1 + `.exe`](#build-ps1-retro--launcher-exe-webwinapp)
+> — 🤝 [Contribuir](CONTRIBUTING.md) · 📜 Licença [MIT](LICENSE)
 
 ---
 
@@ -112,11 +123,22 @@ quando o ponteiro não está travado.
 O jogo **não inclui músicas com direitos autorais**. O som padrão é sintetizado em
 JavaScript/WebAudio, então funciona offline e no itch.io.
 
-### No modo servidor (`npm start`)
+### Escanear a pasta `audio/` e `audios/`
 
-1. Coloque arquivos em `audio/` **ou** em `audios/`.
-2. Abra a **Central de Áudio** (`O`) e use **Procurar no servidor**.
-3. O servidor lista os arquivos em `/api/audios`.
+Funciona com servidor (`npm start`), com o **webwinapp/PS1** e localmente
+(`npm run static`):
+
+1. Coloque seus MP3 em `audio/` **ou** em `audios/` (na raiz do jogo).
+   No build **PS1/webwinapp**, coloque em `dist/ps1/audio/` ou `dist/ps1/audios/`.
+2. Abra a **Central de Áudio** (`O`) e clique em **🔍 Escanear áudios**
+   (disponível nas abas **Biblioteca**, **Importar** e **Rádios**).
+3. Os arquivos aparecem em **Servidor / pasta audio**.
+
+O jogo lê a lista em `/api/audios`, servido pelo `server.js`, pelo
+`tools/weblauncher.js` (webwinapp) e pelo `tools/static-server.js`.
+
+> Os MP3 que você colocar dentro de `dist/ps1` são **preservados** quando você
+> roda `npm run build:ps1` de novo.
 
 Formatos aceitos: `mp3`, `ogg`, `wav`, `m4a`, `aac`, `flac`, `opus`, `webm`.
 
@@ -373,3 +395,35 @@ webwinapp.exe/.ico         launcher compilado + ícone (após build:exe)
 ---
 
 Conteúdo ficcional e respeitoso. Divirta-se na resenha. 🎶
+
+---
+
+## Como contribuir
+
+Pull requests são muito bem-vindos! Veja o guia completo em
+[CONTRIBUTING.md](CONTRIBUTING.md). Em resumo:
+
+1. Faça um *fork* e crie um *branch* (`fix/...`, `feat/...`).
+2. Rode `npm run check` e, quando aplicável, `npm run build:itch` e
+   `npm run bughunt:static`.
+3. **Não inclua músicas/imagens de terceiros com direitos autorais.**
+4. Abra o Pull Request descrevendo o que mudou e por quê.
+
+O CI (GitHub Actions) roda `npm run check`, os builds web/PS1 e, no Windows, o
+launcher `.exe` a cada push/PR. Veja [`.github/workflows/`](.github/workflows/).
+
+---
+
+## Licença
+
+Distribuído sob a licença **MIT** — veja [LICENSE](LICENSE). O código e as artes
+são de autoria própria e ficcionais; o projeto não inclui conteúdo de terceiros
+com direitos autorais.
+
+---
+
+## Créditos
+
+Feito com [Three.js](https://threejs.org/) sobre a engine **Laureta JS**, usando
+SVG, WebAudio e JavaScript puro. Documentação do itch.io em
+[`gameinfo.md`](gameinfo.md) e [`devlog.md`](devlog.md).
