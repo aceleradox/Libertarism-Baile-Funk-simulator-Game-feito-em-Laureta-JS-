@@ -6,11 +6,18 @@ Este projeto é uma obra de ficção feita pela comunidade. Toda ajuda é bem-vi
 ## Antes de começar
 
 - Leia o [README.md](README.md) para entender o projeto e como rodar.
+- Leia e **respeite** o [REGRAS.md](REGRAS.md): é obrigatório. Em resumo, é
+  **proibido** conteúdo com facções/crime organizado, torcidas organizadas,
+  entorpecentes/drogas ilícitas ou remédios em contexto de festa, e qualquer
+  referência a pessoas presas (ex.: baile **"The choice"**, **Enaldinho**).
+  PRs que violarem as regras **não serão aceitos**.
 - Todo conteúdo deve ser **respeitoso e ficcional**. Não há facções reais,
   apologia, nem conteúdo criminoso.
-- **Não envie músicas, imagens ou marcas com direitos autorais.** O jogo usa
-  som procedural (WebAudio); qualquer MP3 que você importar fica só no seu
-  navegador e nunca é publicado no repositório (veja o `.gitignore`).
+- **Não envie músicas, imagens ou marcas com direitos autorais.** Música é
+  **opcional**: o jogo usa som procedural (WebAudio) e roda sem nenhum MP3.
+  Qualquer MP3 que você usar fica em um arquivo/pasta separado (`audio/`/
+  `audios/`) ou em **outro link**, e **nunca** é publicado no repositório (veja o
+  `.gitignore`).
 
 ## Fluxo de trabalho
 

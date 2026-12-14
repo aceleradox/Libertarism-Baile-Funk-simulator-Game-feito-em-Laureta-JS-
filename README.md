@@ -266,14 +266,32 @@ programar.
 
 ### Kit de desenvolvimento pronto (`dist/dev-editor`)
 
-Para gerar um pacote autônomo (editor + engine + jogo) pronto para outro dev:
+Para gerar um pacote autônomo (editor + engine + jogo + ferramentas) pronto para
+outro dev:
 
 ```powershell
 npm run build:editor   # gera dist/dev-editor/
 ```
 
-O kit contém `ABRIR-EDITOR.bat` (abre o editor) e `ABRIR-JOGO.bat` (abre o jogo), o
-`weblauncher.js` portátil e o guia `LEIA-DEV.txt`. Basta ter o Node.js instalado.
+O kit é um projeto completo, com `package.json` (scripts) e `tools/`. Para usar,
+basta ter o Node.js instalado — é **zero-dependência** (não precisa de `npm install`):
+
+- **`ABRIR-EDITOR.bat`** — abre o editor de mapas.
+- **`ABRIR-JOGO.bat`** — abre o jogo (modo servidor).
+- **`RENDERIZAR.bat`** — instala o `meu-jogo.sub15` exportado e abre o jogo já com
+  as suas criações (rápido, sem build).
+- **`GERAR-WEBWINAPP.bat`** — gera o build `dist/ps1` (webwinapp/PS1) com o `.sub15`.
+
+Equivalente por terminal, dentro do kit:
+
+```powershell
+npm run editor        # abre o editor
+npm run render        # instala o .sub15 e (com LBF_NO_PS1=1) abre no modo servidor
+npm run jogo          # abre o jogo
+npm run ps1           # gera o build webwinapp (dist/ps1)
+```
+
+O guia `LEIA-DEV.txt` explica o fluxo passo a passo.
 
 ---
 
@@ -465,12 +483,16 @@ Conteúdo ficcional e respeitoso. Divirta-se na resenha. 🎶
 ## Como contribuir
 
 Pull requests são muito bem-vindos! Veja o guia completo em
-[CONTRIBUTING.md](CONTRIBUTING.md). Em resumo:
+[CONTRIBUTING.md](CONTRIBUTING.md) e as **regras obrigatórias** em
+[REGRAS.md](REGRAS.md) (conteúdo proibido — sem crime real, facções, torcidas
+organizadas, drogas ou referências a pessoas presas; música é opcional e fica
+fora do repositório). Em resumo:
 
 1. Faça um *fork* e crie um *branch* (`fix/...`, `feat/...`).
 2. Rode `npm run check` e, quando aplicável, `npm run build:itch` e
    `npm run bughunt:static`.
-3. **Não inclua músicas/imagens de terceiros com direitos autorais.**
+3. **Não inclua músicas/imagens de terceiros com direitos autorais** nem conteúdo
+   que viole o [REGRAS.md](REGRAS.md).
 4. Abra o Pull Request descrevendo o que mudou e por quê.
 
 O CI (GitHub Actions) roda `npm run check`, os builds web/PS1 e, no Windows, o
