@@ -4,6 +4,7 @@ import {
   buildMesa, buildPalmeira, buildPoste, buildSpeakerTower, buildUmbrella, shade
 } from './engine/prefab.js';
 import { criarLetreiroNeon } from './engine/3D-SVG.js';
+import { buildProp } from './engine/props.js';
 import { CollisionWorld } from './engine/collider.js';
 import { clamp, rand } from './utils.js';
 
@@ -42,6 +43,8 @@ export class World {
     this.flash = 0;
     this.lights = [];
     this.meshCtx = null;
+    // objetos colocados pela engine de mapas (editor): chave "owner#indice"
+    this.customNodes = new Map();
   }
 
   build(data) {
@@ -319,6 +322,9 @@ export class World {
       interactions.push({ id: 'pousada', label: 'Entrar na pousada', local: new THREE.Vector3(-31, 0, -14), radius: 3.6, action: 'enterPousada' });
     }
 
+    // objetos criados na engine de mapas (editor)
+    this._buildCustomObjects(g, city.objects, `city:${city.id}`, interactions, colliders);
+
     for (const [x, z, w, h, d] of spots) {
       colliders.push([x - w / 2, z - d / 2, x + w / 2, z + d / 2, 'predio']);
     }
@@ -518,6 +524,12 @@ export class World {
       { id: 'vibe', label: 'Agitar a pista', local: new THREE.Vector3(0, 0, 2), radius: 4.2, action: 'crowdVibe' },
       { id: 'exit', label: 'Sair para a rua', local: new THREE.Vector3(0, 0, 20.2), radius: 3.4, action: 'leaveVenue' }
     ];
+    // objetos criados pela engine de mapas (editor)
+    const colliders = [
+      [-27, -21, -25, 21, 'parede'], [25, -21, 27, 21, 'parede'], [-27, -21, 27, -19, 'palco'],
+      [12, 8.3, 24, 11.7, 'bar'], [-16, -16, 16, -9, 'palco']
+    ];
+    this._buildCustomObjects(g, venue.objects, `venue:${venue.id}`, interactions, colliders);
     const loc = this._register(`venue:${venue.id}`, {
       kind: KIND.VENUE,
       label: venue.nome,
@@ -528,10 +540,7 @@ export class World {
       spawn: new THREE.Vector3(0, 0, 16),
       style: venue.tipo,
       interactions,
-      colliderBoxes: [
-        [-27, -21, -25, 21, 'parede'], [25, -21, 27, 21, 'parede'], [-27, -21, 27, -19, 'palco'],
-        [12, 8.3, 24, 11.7, 'bar'], [-16, -16, 16, -9, 'palco']
-      ],
+      colliderBoxes: colliders,
       npcCenter: new THREE.Vector3(0, 0, 1),
       npcRadius: 9.5,
       ambience: 'venue',
@@ -701,6 +710,42 @@ export class World {
       spawn: new THREE.Vector3(0, 0, 6), style: 'casa', interactions,
       colliderBoxes: [[-12, -9, 12, -8, 'parede'], [-12, -8, -11, 9, 'parede'], [11, -8, 12, 9, 'parede']],
       npcCenter: new THREE.Vector3(0, 0, 0), npcRadius: 6, ambience: 'home', music: false
+    });
+  }
+
+  /* -------------------- objetos da engine de mapas -------------------- */
+  _buildCustomObjects(g, list, ownerId, interactions = [], colliders = null) {
+    if (!Array.isArray(list) || !list.length) return;
+    list.forEach((obj, i) => {
+      let node;
+      try { node = buildProp(this.meshCtx, obj, this.data); } catch (e) { return; }
+      if (!node) return;
+      node.userData.customObject = obj;
+      node.userData.customIndex = i;
+      node.userData.customOwner = ownerId;
+      g.add(node);
+      this.customNodes.set(`${ownerId}#${i}`, node);
+      // colisor simples para blocos (paredes/caixas)
+      if (colliders && obj.type === 'bloco') {
+        const w = Number(obj.params?.w) || 4, d = Number(obj.params?.d) || 4;
+        const s = Number(obj.scale) || 1;
+        const hw = (w * s) / 2, hd = (d * s) / 2;
+        const x = Number(obj.x) || 0, z = Number(obj.z) || 0;
+        colliders.push([x - hw, z - hd, x + hw, z + hd, 'prop']);
+      }
+      // interação opcional (aplica função pronta sem programar)
+      const it = obj.interaction;
+      if (it && it.action) {
+        interactions.push({
+          id: `prop:${ownerId}:${i}`,
+          label: it.label || 'Interagir',
+          local: new THREE.Vector3(Number(obj.x) || 0, 0, Number(obj.z) || 0),
+          radius: Number(it.radius) || 3.4,
+          action: it.action,
+          data: it.data || {},
+          enabled: true
+        });
+      }
     });
   }
 

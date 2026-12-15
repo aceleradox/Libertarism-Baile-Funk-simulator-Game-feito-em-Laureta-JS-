@@ -11,7 +11,8 @@
     "src/modelos/carros.sub15",
     "src/modelos/itens.sub15",
     "src/designer/paletas.sub15",
-    "src/designer/interface.sub15"
+    "src/designer/interface.sub15",
+    "src/config/meu-jogo.sub15"
   ],
   "descricao": "Arquivos de designer/config/modelos. O runtime mescla estes valores por cima de gamelogic/data.js."
 }

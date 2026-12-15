@@ -1,0 +1,65 @@
+{
+  "formato": "laureta-ia-context",
+  "nome": "Laureta Dev Engine — Contexto para IA",
+  "versao": 1,
+  "descricao": "Contexto para uma IA editar o jogo/editor por comandos (shell + JS). O editor é a fonte da verdade visual; este arquivo descreve como comandar.",
+  "regras": "LEIA e RESPEITE REGRAS.md antes de criar conteúdo. PRs/conteúdo que violem REGRAS.md não serão aceitos.",
+  "arquivos": {
+    "editor": "editor/index.html",
+    "projeto": "meu-jogo.sub15",
+    "projetoAlternativo": "projeto.json",
+    "configInstalada": "src/config/meu-jogo.sub15",
+    "indexConfig": "src/config/index.sub15",
+    "dadosBase": "gamelogic/data.js",
+    "propsCatalogo": "gamelogic/engine/props.js",
+    "mcp": "mcp.js",
+    "prompt": "promtp.js",
+    "regras": "REGRAS.md"
+  },
+  "comoUsar": {
+    "verAjuda": "node mcp.js help",
+    "verContexto": "node mcp.js context",
+    "gerarPrompt": "node promtp.js",
+    "iniciarProjeto": "node mcp.js init",
+    "listar": "node mcp.js list cidades",
+    "ver": "node mcp.js get cidades.vila.nome",
+    "definir": "node mcp.js set cidades.vila.nome \"\\\"Vila Nova\\\"\"",
+    "adicionar": "node mcp.js add-item itens \"{\\\"id\\\":\\\"suco_uva\\\",\\\"nome\\\":\\\"Suco de Uva\\\",\\\"categoria\\\":\\\"bebida\\\",\\\"preco\\\":8}\"",
+    "deletar": "node mcp.js delete-item itens suco_uva",
+    "adicionarObjeto": "node mcp.js add-object city:vila \"{\\\"type\\\":\\\"caixaSom\\\",\\\"x\\\":6,\\\"y\\\":0,\\\"z\\\":6,\\\"params\\\":{\\\"height\\\":5,\\\"color\\\":\\\"#ff2d95\\\"}}\"",
+    "executarScriptJS": "node mcp.js exec ./meu-script.js",
+    "aplicarLote": "node mcp.js apply ./comandos.json",
+    "renderizar": "node mcp.js render",
+    "abrirEditor": "node tools/open-editor.js 8950",
+    "abrirJogo": "node weblauncher.js . 8951"
+  },
+  "formatoProjeto": {
+    "tipo": "overlay .sub15 (JSON). É mesclado por cima do jogo base.",
+    "merge": "Objetos fazem deep-merge; ARRAYS são SUBSTITUÍDOS (então deletar item = remover do array e salvar).",
+    "carregamento": "src/config/index.sub15 lista a ordem; meu-jogo.sub15 deve ser o ÚLTIMO para sobrescrever.",
+    "campos": ["jogo", "jogador", "cidades", "venues", "carros", "itens", "mulheres", "homens", "upgrades", "paletas", "graficos", "audio"]
+  },
+  "schemaResumo": {
+    "cidades[]": { "id": "string", "nome": "string", "offset": "[x,0,z]", "layout": "quarteirao|orla|grade|encosta", "landmark": "praca|pier|arranhaceu|mirante", "clima": "string", "soundCars": "number", "cores": {"ceuDia":"#hex","ceuNoite":"#hex","predio":"#hex","predio2":"#hex","neon":"#hex"}, "spawn": {"x":0,"z":8}, "carSpot": {"x":0,"z":14}, "casa": "bool", "loja": "bool", "garagem": "bool", "pousada": "bool", "venues": ["ids de venues"], "objects": ["objetos colocados (ver props)"] },
+    "venues[]": { "id": "string", "nome": "string", "tipo": "funk|frevo", "cidade": "id da cidade", "cor": "#hex", "cor2": "#hex", "entrada": "number", "estiloMin": "number", "abre": "number(hora)", "fecha": "number(hora)", "npcs": "number", "bpm": "number", "reputacao": "number", "social": "number", "proibidoVidro": "bool", "requer": ["ids de itens"], "descricao": "string", "objects": ["objetos colocados"] },
+    "carros[]": { "id": "string", "nome": "string", "tipo": "hatch|sedan|pickup|coupe|van|suv|sport", "preco": "number", "cor": "#hex", "cor2": "#hex", "neon": "#hex", "som": "number", "speakers": "number", "estilo": "number", "velocidade": "number", "inicial": "bool" },
+    "itens[]": { "id": "string", "nome": "string", "categoria": "bebida|comida|item|premium", "subcategoria": "string", "preco": "number", "precoNtc": "number", "estilo": "number", "efeitos": {"sede":0,"fome":0,"energia":0,"social":0,"alegria":0} },
+    "mulheres[]/homens[]": { "id": "string", "nome": "string", "altura": "number", "pele": "#hex", "corCabelo": "#hex", "cabelo": "curto|liso|cacheado|preso|trancas", "roupa": "#hex", "roupaTipo": "camiseta|regata|jaqueta|cropped|vestido|macacao", "personalidade": "string (mulheres)", "gostos": ["..."] },
+    "objeto": { "id": "string", "type": "tipo do prop", "x":0, "y":0, "z":0, "rot":0, "scale":1, "params": {}, "interaction": {"label":"texto","action":"acaoDoJogo","radius":3.4} }
+  },
+  "propsTipos": ["caixaSom","poste","arvore","palmeira","banco","mesa","umbrella","discoBall","cone","letreiro","carro","npc","bloco","cilindro","esfera","conePrim"],
+  "acoesInteracao": ["openShop","openBar","barDrink","quickAdegaDrink","sitAdega","sitChill","dance","dj","toast","crowdVibe","party","homeMusic","sleep","shower","fridge","sleepPousada","jobAdega","jobDistributor","jobDelivery","jobMontagem","buyHouse","openGarage","enterVenue","enterHome","enterStore","enterAdega"],
+  "exemplosComandosJSON": [
+    { "op": "add-item", "collection": "cidades", "item": { "id": "nova", "nome": "Cidade Nova", "offset": [500,0,0], "layout": "grade", "landmark": "praca", "clima": "quente", "soundCars": 2, "cores": {"ceuDia":"#ffd3a5","ceuNoite":"#1b1235","predio":"#9aa0a6","predio2":"#6b7280","neon":"#39ff88"}, "venues": [], "casa": false, "loja": true, "garagem": false, "pousada": false, "spawn": {"x":0,"z":8}, "carSpot": {"x":0,"z":14}, "objects": [] } },
+    { "op": "add-object", "location": "city:vila", "object": { "type": "letreiro", "x": 0, "y": 0, "z": 8, "rot": 0, "scale": 1, "params": { "text": "BEM VINDO", "color": "#ff2d95", "color2": "#00e5ff", "width": 6, "height": 1.6 } } },
+    { "op": "set", "path": "jogo.nome", "value": "Meu Jogo" },
+    { "op": "delete-item", "collection": "itens", "id": "item_x" }
+  ],
+  "restricoesConteudo": [
+    "Proibido nome 'The choice' ou referências a Enaldinho/pessoas presas.",
+    "Proibido facções, crime organizado, torcida organizada.",
+    "Proibido entorpecentes, drogas ilícitas ou remédios em contexto de festa.",
+    "Música é opcional: não subir MP3 no repositório; usar pasta separada/link externo.",
+    "Conteúdo fictício e respeitoso."
+  ]
+}
